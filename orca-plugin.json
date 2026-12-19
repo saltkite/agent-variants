@@ -1,0 +1,64 @@
+{
+  "manifestVersion": 2,
+  "id": "agent-variants",
+  "name": "Agent Variants",
+  "version": "0.1.0",
+  "description": "Несколько вариантов Claude Code со своими endpoint, моделью и ключом. Работают рядом с обычным claude и не мешают ему.",
+  "license": "Apache-2.0",
+  "engines": { "orca": ">=1.4.259" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "workspace:create" },
+    { "kind": "agent:launch" },
+    { "kind": "terminal:send" },
+    { "kind": "terminal:read" },
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "panels": [
+      { "id": "variants", "title": "Agent Variants", "icon": "bot", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "hooks": [{ "event": "agent.launch.before" }],
+    "commands": [
+      { "id": "launch", "title": "Agent Variants: запустить…", "when": "workspace" },
+      { "id": "relaunch-last", "title": "Agent Variants: перезапустить последний", "when": "workspace" },
+      { "id": "favorite-1", "title": "Agent Variants: избранное 1", "when": "workspace" },
+      { "id": "favorite-2", "title": "Agent Variants: избранное 2", "when": "workspace" },
+      { "id": "favorite-3", "title": "Agent Variants: избранное 3", "when": "workspace" },
+      { "id": "favorite-4", "title": "Agent Variants: избранное 4", "when": "workspace" },
+      { "id": "favorite-5", "title": "Agent Variants: избранное 5", "when": "workspace" },
+      { "id": "check-host", "title": "Agent Variants: проверить хост", "when": "workspace" }
+    ],
+    "keybindings": [{ "command": "relaunch-last", "key": "Mod+Alt+V", "when": "workspace" }],
+    "statusBarItems": [
+      { "id": "favorite-1", "icon": "bot", "text": "1", "command": "favorite-1" },
+      { "id": "favorite-2", "icon": "bot", "text": "2", "command": "favorite-2" },
+      { "id": "favorite-3", "icon": "bot", "text": "3", "command": "favorite-3" },
+      { "id": "favorite-4", "icon": "bot", "text": "4", "command": "favorite-4" },
+      { "id": "favorite-5", "icon": "bot", "text": "5", "command": "favorite-5" }
+    ],
+    "settings": [
+      {
+        "key": "focusAfterLaunch",
+        "title": "Показывать терминал после запуска",
+        "description": "Переключаться на терминал варианта, когда он запустился.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "statusBarFavorites",
+        "title": "Избранное в статус-баре",
+        "description": "Показывать избранные варианты 1–5 в строке состояния.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+}
